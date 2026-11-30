@@ -35,6 +35,10 @@ ZOOM_START, ZOOM_END, ZOOM_MAX = T1, 13.0, 0.035
 # the fly-in's camera is still creeping forward on its last frames (~0.23 %/frame);
 # past the last moving frame, continue with a digital push that eases to a stop
 TAIL_RATE, TAIL_N = 0.0023, 24
+# the 1080p fly-in starts a touch softer in texture than the 1080p build (it was
+# conditioned on the 480p draft tail); geometry matches, so a short dissolve
+# from the held frame hides the texture change without reading as a transition
+XFADE_N = 9
 # ending card, relative to T3
 E_SYM_IN = (0.00, 0.50)
 E_BLACK = (0.45, 0.95)
@@ -149,6 +153,11 @@ def compose(build_path, flyin_path, music, lang, out):
             if m > 0:  # eased digital continuation of the camera push
                 s *= 1 + TAIL_RATE * (m - m * (m + 1) / (2 * TAIL_N))
         base = zoomed(src, s).astype(np.float32)
+        if t >= T2:
+            k = f - round(T2 * FPS)
+            if k < XFADE_N:
+                w = ramp((k + 1) / (XFADE_N + 1), 0.0, 1.0)
+                base = (1 - w) * zoomed(hold_src, s).astype(np.float32) + w * base
 
         # sentences
         over(base, hook, 1.0 - ramp(t, *T_HOOK_OUT))
