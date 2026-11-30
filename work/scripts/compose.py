@@ -62,7 +62,7 @@ def zoom_at(t):
 
 
 def read_frames(path):
-    cmd = ["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+    cmd = ["ffmpeg", "-v", "error", "-i", path, "-sws_flags", "accurate_rnd+full_chroma_int+bitexact", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     n = W * H * 3
     while True:
@@ -133,6 +133,8 @@ def compose(build_path, flyin_path, music, lang, out):
         f"[1:a]atrim=0:{T_END},asetpts=N/SR/TB,afade=t=out:st={T_END - 0.5}:d=0.5,"
         "loudnorm=I=-14:TP=-1.5:LRA=11[a]",
         "-map", "0:v", "-map", "[a]",
+        # RGB -> YUV with the BT.709 matrix the stream is tagged with
+        "-vf", "scale=in_range=pc:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p",
         "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high",
         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
         "-color_trc", "bt709", "-movflags", "+faststart",
@@ -196,7 +198,9 @@ def hold_clip(build_path, out):
     n = round((T2 - T1) * FPS)
     enc = subprocess.Popen([
         "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-        "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow",
+        "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        "-vf", "scale=in_range=pc:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p",
+        "-c:v", "libx264", "-preset", "slow",
         "-crf", "14", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
         "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for i in range(n):
