@@ -19,6 +19,7 @@ SUBSAMPLES, SHUTTER = 8, 0.5  # motion blur: 8 samples over half a frame
 DEFOCUS = 2.2                # the fan is close to the camera
 BLADE_TONE = 0.86            # blades sit in shade under an evening-lit room
 SHADOW_OFFSET, SHADOW_BLUR, SHADOW_OPACITY = (70, 55), 45, 0.20
+RIM_SHIFT, RIM_STRENGTH, RIM_COLOUR = (9, 5), 0.55, (236, 196, 140)  # edge highlight (px left/down)
 FRAME_ANG = (26.0, 154.0)    # angular span of the frame seen from the hub (deg, 0 = right, 90 = down)
 FIRST_SWITCH = 0.9           # s: first blade that enters after this time performs the first change
 
@@ -130,6 +131,14 @@ def render(fan_path, out, seconds, rooms):
         alpha = np.asarray(a_img, np.float32)[..., None] / 255.0
         col = np.stack([np.asarray(Image.fromarray(np.clip(col[..., c], 0, 255).astype(np.uint8))
                                    .filter(ImageFilter.GaussianBlur(DEFOCUS)), np.float32) for c in range(3)], -1)
+        # warm rim light on the blade edges facing the window side (light comes from the right)
+        a2 = np.asarray(a_img, np.float32) / 255.0
+        shifted = np.zeros_like(a2)
+        shifted[RIM_SHIFT[1]:, :W - RIM_SHIFT[0]] = a2[:H - RIM_SHIFT[1], RIM_SHIFT[0]:]
+        rim = np.clip(a2 - shifted, 0, 1)
+        rim = np.asarray(Image.fromarray((rim * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)),
+                         np.float32)[..., None] / 255.0
+        col = col + rim * RIM_STRENGTH * (np.array(RIM_COLOUR, np.float32) - col)
         base = np.choose(layout[..., None], rooms) if len(rooms) > 1 else rooms[0].copy()
         # soft shadow of the fan on the room
         sh = a_img.transform((W, H), Image.AFFINE, (1, 0, -SHADOW_OFFSET[0], 0, 1, -SHADOW_OFFSET[1]))
