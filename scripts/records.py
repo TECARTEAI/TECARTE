@@ -243,27 +243,35 @@ def cmd_hook_session_start(_: list[str]) -> None:
     print("\n".join(msg))
 
 
-def latest_work_mtime() -> float:
-    """records/ 밖에서 일어난 가장 최근 변경 시각 (미커밋 파일 mtime, 최근 커밋 시각)."""
-    latest = 0.0
-    out = git("status", "--porcelain", "-z", "--untracked-files=all").stdout
-    parts = out.split("\0")
+def latest_work_mtime(since: float) -> float:
+    """records/ 밖 파일을 마지막으로 고친 시각.
+
+    대상: 미커밋 변경 파일 + 세션 시작 뒤 커밋에 포함된 파일. 커밋 시각이 아니라
+    파일 수정 시각(mtime)을 쓰므로, 기록을 쓴 뒤 커밋만 해서는 알림이 뜨지 않는다.
+    """
+    paths: set[str] = set()
+    parts = git("status", "--porcelain", "-z", "--untracked-files=all").stdout.split("\0")
     i = 0
     while i < len(parts):
         e = parts[i]
         i += 1
         if len(e) < 4:
             continue
-        status, path = e[:2], e[3:]
-        if status[0] in "RC":
+        if e[0] in "RC":
             i += 1  # -z 형식: 이름 변경은 다음 항목이 원래 경로
+        paths.add(e[3:])
+    committed = git(
+        "log", f"--since=@{int(since)}", "--name-only", "-z", "--format=",
+        "--", ".", ":(exclude)records",
+    ).stdout.split("\0")
+    paths.update(p.strip("\n") for p in committed if p.strip("\n"))
+    latest = 0.0
+    for path in paths:
         if path.startswith("records/") or path.startswith(".claude/.session-start"):
             continue
         fp = ROOT / path
-        latest = max(latest, fp.stat().st_mtime if fp.exists() else now().timestamp())
-    ct = git("log", "-1", "--format=%ct", "--", ".", ":(exclude)records").stdout.strip()
-    if ct.isdigit():
-        latest = max(latest, float(ct))
+        if fp.exists():
+            latest = max(latest, fp.stat().st_mtime)
     return latest
 
 
@@ -279,7 +287,7 @@ def cmd_hook_stop(_: list[str]) -> None:
         session_start = float(MARKER.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return
-    work = latest_work_mtime()
+    work = latest_work_mtime(session_start)
     logs = [p.stat().st_mtime for p in LOGS.glob("*.md")] if LOGS.exists() else []
     latest_log = max(logs, default=0.0)
     if work > session_start and work > latest_log + 1:
