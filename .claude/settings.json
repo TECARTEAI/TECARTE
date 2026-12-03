@@ -1,4 +1,9 @@
 {
+  "permissions": {
+    "deny": [
+      "Edit(/records/raw/**)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {

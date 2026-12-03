@@ -1,23 +1,14 @@
-# TECARTE — 작업 지침
+# TECARTE — Claude Code 지침
 
-이 저장소는 **모든 작업을 기록하고, 매주 핵심만 추려 다음 작업에 쓰는 기록 습관**을 운영한다.
-상세 규칙: `records/RULES.md` · 프롬프트 원문: `records/PROMPT.md`
+공통 지침은 AGENTS.md (다른 AI도 같은 파일을 읽는다). Claude 전용 사항만 여기에 둔다.
 
-## 작업 시작할 때
-- 아래 '핵심 기억'을 먼저 확인하고, 이번 작업과 관련된 항목을 지켜서 진행한다.
-- 세션 시작 알림에 `⚠ WEEKLY REVIEW DUE`가 있으면 `records/RULES.md` 3장 '주간 정리 절차'부터 수행한다.
+@AGENTS.md
 
-## 작업 하나가 끝날 때마다 (필수 — 결과 보고 직전)
-1. `python3 scripts/records.py new "작업 제목" --tags 태그` 로 `records/logs/`에 기록 파일 생성
-2. 템플릿 8개 항목 채우기: 요청 / 결과(실제 경로·링크) / 과정 / 결정과 이유 / 문제→해결 / 사용자 피드백·선호 / 다음에 기억할 것(★) / 남은 일
-3. 같은 작업이 이어지는 중이면 새로 만들지 말고 기존 기록을 갱신
-4. 인사·단순 확인처럼 산출물도 결정도 없는 대화는 기록하지 않음
-5. 민감정보(비밀번호·토큰·키·연락처·이메일) 기록 금지. 추정은 "(추정)" 표시
-6. 커밋 후 **현재 작업 브랜치로 push** (컨테이너는 사라짐)
+## Claude Code 전용
+- 세션 시작 훅이 오늘 날짜·주차·inbox 현황·주간 정리 필요 여부(`⚠ WEEKLY REVIEW DUE`)를 알려 준다. DUE면 `records/WEEKLY_REVIEW.md`부터 수행한다.
+- Stop 훅: records/ 밖 파일을 고친 뒤 작업 기록이 없으면 응답을 끝내기 전에 한 번 알린다.
+- `records/raw/`는 권한 규칙으로 편집이 막혀 있다 (원본 보호).
+- 기록을 커밋한 뒤에는 **현재 작업 브랜치로 push**한다 (클라우드 컨테이너는 사라짐).
 
-## 주간 정리 (매주 월요일 오전 예약 작업)
-`records/RULES.md` 3장 절차대로: collect → weekly 작성 → MEMORY 갱신 → archive → INDEX → 커밋·push → 사용자에게 요약 보고.
-`records/MEMORY.md`는 주간 정리 때만 고친다 (150줄 이내).
-
-## 핵심 기억
-@records/MEMORY.md
+## 나에 대해 (memory)
+@records/memory.md
