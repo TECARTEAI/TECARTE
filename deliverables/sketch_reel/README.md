@@ -4,6 +4,8 @@
 |---|---|
 | TECARTE_SketchToSpace_1080x1920.mp4 | 1080×1920, 30fps, 19.9초, TECARTE 음악(첫 릴스 곡 재사용), -13.2 LUFS / TP -1.4 dBFS |
 | TECARTE_SketchToSpace_nomusic_1080x1920.mp4 | 같은 영상, 음악 없음 (앱에서 음악을 고를 때) |
+| TECARTE_SketchToSpace_notext_1080x1920.mp4 | 문구("From a sketch…" / "…to a space.") 없음, 음악 포함. 워터마크·엔딩 카드는 유지 |
+| TECARTE_SketchToSpace_notext_nomusic_1080x1920.mp4 | 문구 없음, 음악 없음 |
 
 - 영상 생성 없이 정지 이미지 4장으로 제작: 느린 줌인 + 스케치가 같은 구도의 실사로 녹아드는 0.6초 디졸브
 - 타임라인: 0–7.7초 거실 홀(스케치 → 실사, "From a sketch…" / "…to a space.") → 7.7초 하드컷 → 욕실(스케치 → 실사, 9.83초 디졸브) → 16.68–19.9초 엔딩 카드

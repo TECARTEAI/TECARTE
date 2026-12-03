@@ -67,10 +67,10 @@ def view(img, scale, fy):
     return np.asarray(img.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))).astype(np.float32)
 
 
-def main(src, music, out):
+def main(src, music, out, notext=False):
     imgs = {n: Image.open(os.path.join(src, n)).convert("RGB")
             for s in SHOTS for n in (s[2], s[3])}
-    texts = [(text_layer(t, c), a, b) for t, a, b, c in TEXTS]
+    texts = [] if notext else [(text_layer(t, c), a, b) for t, a, b, c in TEXTS]
     wm = cp.rgba(os.path.join(ov.ROOT, "layers", "watermark.png"))
     a = os.path.join(ov.ROOT, "assets")
     pos = json.load(open(os.path.join(a, "logo_layout.json")))
@@ -128,4 +128,4 @@ def main(src, music, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:4], notext="--no-text" in sys.argv)
