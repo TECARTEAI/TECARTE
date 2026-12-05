@@ -42,7 +42,12 @@ def time_map(segments, src_len):
 def main(clip, music, out, seg_json, card_at=None):
     frames = cp.load_all(clip)
     src_len = len(frames) / SRC_FPS
-    fmap, footage_len = time_map(json.loads(seg_json), src_len)
+    spec = json.loads(open(seg_json).read() if os.path.isfile(seg_json) else seg_json)
+    if isinstance(spec, dict) and "points" in spec:  # precomputed (out_t, src_t) map
+        xs, ys = zip(*spec["points"])
+        fmap, footage_len = (lambda t: float(np.interp(t, xs, ys))), xs[-1]
+    else:
+        fmap, footage_len = time_map(spec, src_len)
     t_card = float(card_at) if card_at else footage_len
     t_end = t_card + CARD_LEN
     print(f"source {src_len:.2f}s -> footage {footage_len:.2f}s, card at {t_card:.2f}s, total {t_end:.2f}s")
