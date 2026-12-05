@@ -45,3 +45,29 @@ No people, no text, no logos.
 | 12초 480p 드래프트 | 36 |
 | 12초 1080p 확정 | 192 (10초로 줄이면 160) |
 | 음악(선택) | 약 3 |
+
+## ③-v2 수정 영상 프롬프트 (2026-12-05, 드래프트 v1 피드백 반영: 슬로모션 정지 축소, 블록이 기초선을 따라 질서 있게 쌓이도록)
+```
+Style & Format
+Photorealistic architectural reveal, vertical 9:16, one unbroken continuous take with no cuts — the camera moves fluidly through every phase without a single edit point. A dark, misty evening throughout, matching both reference frames exactly: deep blue-grey dusk, low mist drifting over a cliff above a dark sea, warm amber light only from inside the house. Quiet, precise and restrained — a gallery-like mood, never chaotic. Motion stays continuous: any slowdown is only a split-second speed ramp, never a pause or freeze.
+
+Reference Frames
+Start frame — the elevated aerial view of the excavated cliff-top site: foundation trenches with exposed rebar, stacked black stone blocks and black steel beams, a small excavator, mist over the cliff edge, no house yet.
+End frame — the identical vantage point showing the completed all-black residence: black stone and charred-timber walls, a cantilevered penthouse-like glass upper level over the cliff, warm amber interior glow, thin brushed-gold light lines along the eaves and pool edge, a long black infinity pool, mist rolling over the cliff.
+
+Duration
+12 seconds, one continuous take.
+
+Phase Breakdown (continuous take)
+0.0s–1.5s — Static aerial framing of the bare site exactly as in the start frame. Mist drifts slowly across; a faint low tremor lifts fine dust from the trenches.
+1.5s–3.5s — The materials rise in an orderly, architectural sequence that follows the foundation lines: black stone blocks lift off their pallets and stack course by course along the trenches, black steel beams rise vertically into their exact column positions, charred-timber battens align in neat parallel rows. Every piece travels on a clean, deliberate path in formation — no tumbling, no scattered floating debris. The camera glides forward and lower in a slow, smooth push.
+3.5s — A split-second speed ramp as a dark glass pane swings into its frame and catches the last cold blue light, then immediately back to full speed.
+3.5s–6.0s — The walls grow upward in measured layers, like a building drawn floor by floor: stone courses, timber cladding rows and glass panels slot in side by side in a steady rhythm. The camera arcs in a wide, steady orbit with soft motion blur.
+6.0s — A split-second speed ramp as a slim brushed-gold light line slides along an edge, then immediately back to full speed.
+6.0s–9.0s — The cantilevered glass upper level assembles over the cliff edge, panel by panel, and its roof slab settles on top. Warm amber lights come on room by room; thin brushed-gold lines trace the eaves and the pool edge; the infinity pool fills with dark, still water.
+9.0s–12.0s — The camera eases back and rises to the exact framing of the end frame. Mist rolls across the cliff, the black pool mirrors the glowing interior, and everything settles into stillness. The final frame matches the end frame exactly.
+
+No people, no text, no logos.
+```
+- 견적: 12초 480p 드래프트 36 (quote s5Cv6paq…)
+- v1 드래프트 측정: 유리판 정지 4.46–5.21s(약 0.75s 거의 정지, 감속·가속 포함 약 1.25s)
