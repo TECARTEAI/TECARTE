@@ -71,3 +71,27 @@ No people, no text, no logos.
 ```
 - 견적: 12초 480p 드래프트 36 (quote s5Cv6paq…)
 - v1 드래프트 측정: 유리판 정지 4.46–5.21s(약 0.75s 거의 정지, 감속·가속 포함 약 1.25s)
+
+## ③-v3 최종 후보 (2026-12-05): v1 프롬프트 + 정지 표현만 '순간 감속, 멈춤·정지 없음'으로 교체 (나머지 v1 그대로)
+```
+Style & Format
+Photorealistic architectural reveal, vertical 9:16, one unbroken continuous take with no cuts — the camera moves fluidly through every phase without a single edit point. A dark, misty evening throughout, matching both reference frames exactly: deep blue-grey dusk, low mist drifting over a cliff above a dark sea, warm amber light only from inside the house. Quiet, precise and restrained — a gallery-like mood, never chaotic.
+
+Reference Frames
+Start frame — the elevated aerial view of the excavated cliff-top site: foundation trenches with exposed rebar, stacked black stone blocks and black steel beams, a small excavator, mist over the cliff edge, no house yet.
+End frame — the identical vantage point showing the completed all-black residence: black stone and charred-timber walls, a cantilevered penthouse-like glass upper level over the cliff, warm amber interior glow, thin brushed-gold light lines along the eaves and pool edge, a long black infinity pool, mist rolling over the cliff.
+
+Duration
+12 seconds, one continuous take.
+
+Phase Breakdown (continuous take)
+0.0s–1.5s — Static aerial framing of the bare site exactly as in the start frame. Mist drifts slowly across; a faint low tremor lifts fine dust from the trenches.
+1.5s–3.0s — A deep, quiet pulse: black stone blocks, charred-timber battens, black steel beams and dark glass panes lift weightlessly out of the trenches into the mist. The camera glides forward and lower in a slow, smooth push toward the rising materials.
+3.0s — A split-second speed ramp, never a pause or freeze, on a single dark glass pane turning in mid-air as it catches the last cold blue light: the motion slows only for an instant, then immediately returns to full speed.
+3.0s–6.0s — The materials circle in a slow, controlled spiral above the foundation, black against the mist. The camera arcs in a wide, steady orbit around them with soft motion blur.
+6.0s — A second split-second speed ramp, never a pause or freeze, as a slim brushed-gold light line slides into place along an edge, then immediately back to full speed.
+6.0s–9.0s — The spiral closes inward: black stone walls, charred-timber cladding and dark glass walls lock into place section by section with soft, precise impacts. The cantilevered glass upper level slides out over the cliff edge. Warm amber lights come on room by room; thin brushed-gold lines trace the eaves and the pool edge.
+9.0s — A third split-second speed ramp, never a pause or freeze, as the flat black roof slab settles into its final position and the infinity pool fills with dark, still water, then immediately back to full speed.
+9.0s–12.0s — The camera eases back and rises to the exact framing of the end frame. Mist rolls across the cliff, the black pool mirrors the glowing interior, and everything settles into stillness. The final frame matches the end frame exactly.
+
+No people, no text, no logos.```
