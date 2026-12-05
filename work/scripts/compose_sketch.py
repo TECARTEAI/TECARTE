@@ -71,7 +71,7 @@ def main(src, music, out, notext=False):
     imgs = {n: Image.open(os.path.join(src, n)).convert("RGB")
             for s in SHOTS for n in (s[2], s[3])}
     texts = [] if notext else [(text_layer(t, c), a, b) for t, a, b, c in TEXTS]
-    wm = cp.rgba(os.path.join(ov.ROOT, "layers", "watermark.png"))
+    wm = cp.load_watermark()
     a = os.path.join(ov.ROOT, "assets")
     pos = json.load(open(os.path.join(a, "logo_layout.json")))
     sym, word = cp.rgba(os.path.join(a, "symbol.png")), cp.rgba(os.path.join(a, "wordmark.png"))

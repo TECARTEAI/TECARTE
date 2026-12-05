@@ -86,7 +86,7 @@ def main(src, out, music):
     rooms = [np.asarray(fit(os.path.join(src, r))) for _, r, _ in SETS]
     for i, c in enumerate(cards):
         c.save(os.path.join(src, f"_labeled_{i + 1}.jpg"), quality=92)
-    wm = cp.rgba(os.path.join(ov.ROOT, "layers", "watermark.png"))
+    wm = cp.load_watermark()
     a = os.path.join(ov.ROOT, "assets")
     import json
     pos = json.load(open(os.path.join(a, "logo_layout.json")))

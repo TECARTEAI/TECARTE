@@ -21,7 +21,7 @@ WM_OUT = (T_END_CARD - 0.35, T_END_CARD)
 
 def main(clip, music, out):
     frames = cp.load_all(clip)
-    wm = cp.rgba(os.path.join(ov.ROOT, "layers", "watermark.png"))
+    wm = cp.load_watermark()
     a = os.path.join(ov.ROOT, "assets")
     pos = json.load(open(os.path.join(a, "logo_layout.json")))
     sym, word = cp.rgba(os.path.join(a, "symbol.png")), cp.rgba(os.path.join(a, "wordmark.png"))

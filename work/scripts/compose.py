@@ -88,7 +88,7 @@ def zoomed(frame, s):
 
 def over(base, layer_rgba, alpha_mul=1.0, offset=(0, 0)):
     """Alpha-composite an RGBA numpy layer onto float RGB base in place."""
-    if alpha_mul <= 0:
+    if layer_rgba is None or alpha_mul <= 0:
         return
     lh, lw = layer_rgba.shape[:2]
     x, y = offset
@@ -107,6 +107,17 @@ def rgba(path):
     return np.asarray(Image.open(path).convert("RGBA"))
 
 
+# 2026-12-05 (user): no running watermark; the logo appears only on the ending card.
+# Set TECARTE_WATERMARK=1 to bring the corner symbol back.
+SHOW_WATERMARK = os.environ.get("TECARTE_WATERMARK", "0") == "1"
+
+
+def load_watermark():
+    if not SHOW_WATERMARK:
+        return None
+    return rgba(os.path.join(ROOT, "layers", "watermark.png"))
+
+
 def compose(build_path, flyin_path, music, lang, out):
     build = load_all(build_path)
     flyin = load_all(flyin_path)
@@ -116,7 +127,7 @@ def compose(build_path, flyin_path, music, lang, out):
     layers = os.path.join(ROOT, "layers")
     hook = rgba(os.path.join(layers, f"text_{lang}_hook.png"))
     noir = rgba(os.path.join(layers, f"text_{lang}_noir.png"))
-    wm = rgba(os.path.join(layers, "watermark.png"))
+    wm = load_watermark()
     a = os.path.join(ROOT, "assets")
     pos = json.load(open(os.path.join(a, "logo_layout.json")))
     sym, word = rgba(os.path.join(a, "symbol.png")), rgba(os.path.join(a, "wordmark.png"))

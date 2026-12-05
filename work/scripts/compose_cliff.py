@@ -52,7 +52,7 @@ def main(clip, music, out, seg_json, card_at=None):
     t_end = t_card + CARD_LEN
     print(f"source {src_len:.2f}s -> footage {footage_len:.2f}s, card at {t_card:.2f}s, total {t_end:.2f}s")
 
-    wm = cp.rgba(os.path.join(ov.ROOT, "layers", "watermark.png"))
+    wm = cp.load_watermark()
     a = os.path.join(ov.ROOT, "assets")
     pos = json.load(open(os.path.join(a, "logo_layout.json")))
     sym, word = cp.rgba(os.path.join(a, "symbol.png")), cp.rgba(os.path.join(a, "wordmark.png"))
