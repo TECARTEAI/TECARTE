@@ -24,3 +24,41 @@ The Art of Space — TECARTE
 The Art of Space — TECARTE
 #TECARTE #테카르떼 #건축 #하이엔드레지던스 #올블랙
 ```
+
+## 캡션 추천 (2026-12-06)
+A안 — 절제형
+```
+Gravity, reversed.
+Stone, steel and a single line of gold, rising into place.
+The Art of Space — TECARTE
+#TECARTE #TheArtofSpace #architecture #luxuryresidence #blackarchitecture
+```
+```
+중력을 거슬러, 제자리를 찾아가는 것들.
+블랙 스톤과 철골, 그리고 한 줄의 골드.
+The Art of Space — TECARTE
+#TECARTE #테카르떼 #건축디자인 #하이엔드레지던스 #올블랙
+```
+B안 — 질문형(댓글 유도)
+```
+From bare ground to a black tower — in fifteen seconds.
+Which moment caught you: the first lift, or the last line of gold?
+The Art of Space — TECARTE
+```
+```
+맨땅에서 블랙 타워까지, 15초.
+처음 떠오르는 순간과 마지막 골드 라인, 어느 쪽이 더 오래 남으셨나요?
+The Art of Space — TECARTE
+```
+C안 — 짧은 훅형(틱톡·쇼츠)
+```
+Built upward. In black.
+The Art of Space — TECARTE
+```
+```
+위로 짓다. 검게.
+The Art of Space — TECARTE
+```
+유튜브 쇼츠 제목: `Gravity Reversed — A Black Tower Builds Itself | TECARTE` / `중력을 거슬러 지어지는 블랙 타워 | TECARTE`
+쓰레드: B안 + 주제 태그 1개 `TECARTE`
+선택 문장(실제 사례로 오해 방지): `A concept study in black and gold.` / `블랙과 골드로 그린 공간 콘셉트입니다.`
