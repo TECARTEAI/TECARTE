@@ -14,5 +14,8 @@
 - 드래프트: 480×854, 24fps, 361프레임(15.04s), AAC 효과음(-20.6 LUFS)
 - 흐름: 0–3s 맨흙 위 저공 FPV·돌과 먼지 상승 → 3.5–4.5s 철근 기둥 상승·바닥 슬래브 → 5–8s 기둥·슬래브 빠른 궤도 조립 → 8–10s 블랙 외장 부착 → 10–13.5s 상층·골드 라인·지붕 자재 → 13.5–15s 뒤로 빠지며 완공 렌더와 같은 구도
 - 5–9.4s 프레임 급변은 슬래브가 화면을 가로지르는 빠른 움직임(연속 프레임 확인, 하드컷 아님)
-- 다음 단계: 1080p 확정(draft_job_id=14c80889…) 240 — 승인 대기
+| 1080p 확정(오디오 포함) | ca7ceb4b-328f-46d0-a2ff-0392dfaebe81 | 240 |
+
+- 확정본: 1080×1920 HEVC 24fps 361프레임(15.04s) + AAC 효과음(-19.8 LUFS, TP -1.6). 드래프트와 같은 흐름
+- 크레딧 합계(이 릴스): 4 + 45 + 240 = 289
 - 변경된 건물 묘사: "one tall, slender, premium all-black residential tower with a black stone and dark bronze-black metal facade, refined black balconies, dark glass windows, thin brushed-gold accent lines, clean vertical lines, elegant high-end residential character"
