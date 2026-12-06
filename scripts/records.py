@@ -149,7 +149,9 @@ def status_lines() -> tuple[list[str], bool]:
     for p in logs:
         by_week[log_week(p)] = by_week.get(log_week(p), 0) + 1
     reviewed = sorted(p.stem for p in WEEKLY.glob("*.md") if WEEK_RE.match(p.stem)) if WEEKLY.exists() else []
-    overdue = sorted(w for w in by_week if w < cur)
+    # 보고서(weekly/<주차>.md)가 있으면 노트 정리는 끝난 것 — inbox에 남은 건 raw 보관만 기다리는 기록
+    overdue = sorted(w for w in by_week if w < cur and w not in reviewed)
+    pending_archive = sorted(w for w in by_week if w < cur and w in reviewed)
     mem_lines = len(MEMORY.read_text(encoding="utf-8").splitlines()) if MEMORY.exists() else 0
     lines = [
         f"오늘(KST): {t:%Y-%m-%d %a %H:%M} · 이번 주차: {cur}",
@@ -159,6 +161,11 @@ def status_lines() -> tuple[list[str], bool]:
     ]
     if mem_lines > MEMORY_MAX_LINES:
         lines.append(f"⚠ memory.md가 {MEMORY_MAX_LINES}줄을 넘음 → 주간 정리 때 합치거나 노트로 옮길 것")
+    if pending_archive:
+        lines.append(
+            f"✓ {', '.join(pending_archive)}: 노트 정리 끝남 · raw/ 보관 대기 (다시 노트로 만들지 않음) "
+            "→ 해당 주 weekly 보고서의 '확인 부탁' 참고"
+        )
     due = bool(overdue)
     if due:
         lines.append(
