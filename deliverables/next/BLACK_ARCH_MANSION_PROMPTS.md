@@ -61,3 +61,8 @@ The same mansion as the reference image, seen from a high aerial drone view at a
 | 장 | job_id | 견적 | 잔액 | 상태 |
 |---|---|---|---|---|
 | 1 HERO | 54b8a6ea-347d-47c1-91d0-d7c1b72b476b | 2 | 16.66 → 14.66 | 완료 (1520×2688). 아치 7개·넓은 중앙 아치·수공간·진입로 모두 반영, 글자·로고 없음. 4:5·3:4로 잘라도 건물 전체가 남음(mansion/hero_crop_check.jpg) |
+| 2 COLONNADE | 18bf0ab1-e917-4c5c-8712-967afc9089e9 | 2 | | 완료. 측면 투시·수공간 반사 좋음. 아치가 8개로 나옴(1번은 7개). 햇빛 받은 외벽이 회갈색 → 보정본 mansion/graded/02_colonnade_dark.png (외벽만 약 52% 어둡게) |
+| 3 ARCH | 3c895ea5-6ce2-4f7a-b9c5-c36491fcae92 | 2 | | 완료. 노출콘크리트 질감·골드 라인 조명 좋음 → 보정본 mansion/graded/03_arch_dark.png (외벽만 약 38% 어둡게) |
+| 4 INTERIOR | 9b0ae1af-9b3b-40d0-b0b6-60a5b87ff717 | 2 | | 완료. 아치 창 3개 너머 평원·진입로, 블랙 루버 벽, 골드 펜던트. 깨짐 없음 |
+| 5 BLUE HOUR | 962160b3-dabf-4dd3-99be-fcf7925d2172 | 2 | 14.66 → 6.66 | 완료. 1번과 겹쳐 봐도 어긋남 없음(지붕선 1651/1652행) → 낮→밤 디졸브 가능 |
+- 보정 스크립트: work/scripts/mansion_darken.py (크레딧 0, 원본은 mansion/src에 그대로 보관)
