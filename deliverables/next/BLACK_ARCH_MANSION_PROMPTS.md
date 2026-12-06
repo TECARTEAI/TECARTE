@@ -19,9 +19,10 @@
 Photorealistic architectural photograph, vertical 9:16. A vast, open grassland plain stretches to the horizon under an enormous sky in low golden late-afternoon light with long, soft shadows. In the middle distance stands one monumental modern mansion, entirely black: a long, low, perfectly symmetrical horizontal volume of matte black board-formed concrete with a flat roof and a thin cantilevered roof edge. Its main facade is a rhythmic colonnade of seven tall semicircular arches; the central arch is wider and taller and forms the entrance. Each arch frames floor-to-ceiling glass in slim dark bronze frames, with warm amber interior light glowing softly behind the glass. A long, still, black reflecting pool runs the full length of the facade and mirrors the arches. A straight pale gravel driveway leads from the foreground toward the central arch. Golden dry grass and wild meadow in the foreground, gentle rolling hills and a faint distant mountain range on the horizon, soft scattered clouds in warm gold and ivory tones. Composition: the mansion spans about 80 percent of the frame width in the central horizontal band, with calm open sky in the upper part of the frame and quiet grass in the lower part; serene, vast, a strong sense of scale and solitude. Full-frame camera, 35mm lens, slightly raised eye level, high dynamic range, deep blacks that still show material texture, quiet luxury, cinematic. No other buildings, no roads, no power lines, no people, no vehicles, no text, no logos, no watermark.
 ```
 
-## 2. APPROACH — 진입로에서 정면 (참조: 1번)
+## 2. COLONNADE — 수공간 끝에서 비스듬히 본 아치 행렬 (참조: 1번)
+(2026-12-06 수정: 1번 HERO가 이미 진입로 정면 구도로 나와 정면 진입로 장면과 겹침 → 측면 투시 장면으로 변경)
 ```
-Use the reference image for the exact same mansion: identical architecture, seven semicircular arches with a wider central entrance arch, matte black board-formed concrete, dark bronze-framed glass, flat cantilevered roof, long black reflecting pool, the same grassland and the same golden late-afternoon light. New camera position: standing on the pale gravel driveway about 40 metres in front of the central arch, perfectly centred and symmetrical, eye level, 24mm lens. The driveway leads straight to the giant central arch; the reflecting pool lies on both sides and mirrors the arches and the sky. Warm amber light glows through the glass. Golden grass at the edges of the frame. Keep the facade within the central band of the frame, open sky above. Photorealistic, rich black textures, quiet luxury, cinematic. No people, no vehicles, no text, no logos, no watermark.
+The same mansion as the reference image: identical architecture, seven semicircular arches with a wider central entrance arch, matte black board-formed concrete, dark bronze-framed glass, flat cantilevered roof, long black reflecting pool, the same golden grassland and the same low golden late-afternoon light. New camera position: standing at one end of the reflecting pool near the corner of the house, looking diagonally along the full length of the facade, so the row of arches recedes in strong perspective toward the far end. The still water mirrors every arch and the warm amber light inside. Low sunlight rakes across the black concrete and reveals its texture. Golden grass on the outer edge of the frame, open sky above. Eye level, 24mm lens, vertical 9:16, keep the facade in the central band of the frame. Photorealistic, quiet luxury, cinematic. No people, no vehicles, no text, no logos, no watermark.
 ```
 
 ## 3. ARCH DETAIL — 아치 아래에서 올려다보기 (참조: 1번)
@@ -48,10 +49,15 @@ The same mansion as the reference image, seen from a high aerial drone view at a
 | 시간 | 사진 | 움직임 | 문구 (Cormorant Garamond Light, 상단~중앙) |
 |---|---|---|---|
 | 0–3.0s | 1 HERO | 천천히 다가가기 | Where the horizon ends. |
-| 3.0–5.5s | 2 APPROACH | 중앙 아치로 다가가기 | — |
+| 3.0–5.5s | 2 COLONNADE | 아치 행렬을 따라 옆으로 흐르기 | — |
 | 5.5–8.0s | 3 ARCH | 위로 천천히 올려다보기 | Arches of silence. |
 | 8.0–11.0s | 4 INTERIOR | 천천히 다가가기 | Light finds its way in. |
 | 11.0–13.5s | 1 → 5 | 같은 구도에서 낮→밤 디졸브 | Black, by design. |
 | 13.5–16.5s | 엔딩 카드 | 로고(유일한 로고) | — |
 - 음악: 기존 트랙 재사용(0크레딧) 또는 음악 없는 버전을 만들어 업로드할 때 앱에서 음악 추가
 - 같은 5장을 4:5로 잘라 캐러셀(5장 + 엔딩 카드)로도 추가 크레딧 없이 만들 수 있음
+
+## 생성 기록
+| 장 | job_id | 견적 | 잔액 | 상태 |
+|---|---|---|---|---|
+| 1 HERO | 54b8a6ea-347d-47c1-91d0-d7c1b72b476b | 2 | 16.66 → 14.66 | 완료 (1520×2688). 아치 7개·넓은 중앙 아치·수공간·진입로 모두 반영, 글자·로고 없음. 4:5·3:4로 잘라도 건물 전체가 남음(mansion/hero_crop_check.jpg) |
