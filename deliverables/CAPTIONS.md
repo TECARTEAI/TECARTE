@@ -103,3 +103,35 @@ The Art of Space — TECARTE
 - 쓰레드 주제 태그 1개: https://developers.facebook.com/docs/threads/posts/
 - 틱톡 해시태그 5개 제한 보도(공식 미확인): https://www.planoly.com/blog/tiktok-5-hashtag-limit.md , https://www.mediapost.com/publications/article/408371/tiktok-limits-hashtags-as-algorithms-become-more-s.html
 - 유튜브 쇼츠 해시태그·제목 표시: https://hashtagtools.io/blog/youtube-shorts-character-limits-title-description-hashtags-2026
+
+---
+
+# 문구 없는 버전용 캡션 (2026-12-07, final/TECARTE_NoirArch_notext_1080x1920.mp4)
+화면 문구를 뺐으므로 캡션 첫 줄이 훅 역할을 함. AI 문구 없음, 해시태그 5개 이내.
+
+## A. 국문 ★추천
+```
+콘크리트 골조에서, 프라이빗 갤러리까지.
+블랙 마블과 월넛 아치, 브러시드 골드만으로 채운 공간. 🖤
+이런 공간이라면, 살아 보시겠습니까?
+
+TECARTE — The Art of Space
+#TECARTE #테카르떼 #하이엔드인테리어 #펜트하우스 #비포애프터
+```
+## B. 영문
+```
+From bare concrete to a private gallery.
+Black marble, a walnut arch, brushed gold. Nothing else.
+Would you live here?
+
+TECARTE — The Art of Space
+#TECARTE #TheArtofSpace #luxuryinteriors #penthouse #beforeandafter
+```
+## C. 끝까지 보기 유도형
+```
+끝까지 보세요. 콘크리트가 갤러리가 되는 순간. 🏛️
+블랙 마블 · 월넛 · 브러시드 골드
+
+TECARTE — The Art of Space
+#TECARTE #테카르떼 #블랙인테리어 #하이엔드인테리어 #비포애프터
+```

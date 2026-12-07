@@ -125,8 +125,9 @@ def compose(build_path, flyin_path, music, lang, out):
     diffs = [np.abs(flyin[i].astype(np.int16) - flyin[i - 1]).mean() for i in range(1, len(flyin))]
     k_last = max(i for i, dv in enumerate(diffs, start=1) if dv > 0.3)
     layers = os.path.join(ROOT, "layers")
-    hook = rgba(os.path.join(layers, f"text_{lang}_hook.png"))
-    noir = rgba(os.path.join(layers, f"text_{lang}_noir.png"))
+    # lang "none": no on-screen sentences (2026-12-07 request); ending logo card unchanged
+    hook = None if lang == "none" else rgba(os.path.join(layers, f"text_{lang}_hook.png"))
+    noir = None if lang == "none" else rgba(os.path.join(layers, f"text_{lang}_noir.png"))
     wm = load_watermark()
     a = os.path.join(ROOT, "assets")
     pos = json.load(open(os.path.join(a, "logo_layout.json")))
